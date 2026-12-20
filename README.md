@@ -55,8 +55,56 @@
   Else, print Grade F.
 ### Step 11:
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+#define EPS 1e-9
+
+int main(void) {
+    double m1, m2, m3;
+
+    printf("Enter marks for 3 subjects (0 to 100): ");
+    if (scanf("%lf %lf %lf", &m1, &m2, &m3) != 3) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (m1 < 0.0 || m1 > 100.0 || m2 < 0.0 || m2 > 100.0 || m3 < 0.0 || m3 > 100.0) {
+        printf("Marks must be between 0 and 100.\n");
+        return 1;
+    }
+
+    double average = (m1 + m2 + m3) / 3.0;
+    char grade;
+
+    if (average + EPS >= 90.0) {
+        grade = 'A';
+    } else {
+        if (average + EPS >= 80.0) {
+            grade = 'B';
+        } else {
+            if (average + EPS >= 70.0) {
+                grade = 'C';
+            } else {
+                if (average + EPS >= 60.0) {
+                    grade = 'D';
+                } else {
+                    if (average + EPS >= 50.0) {
+                        grade = 'E';
+                    } else {
+                        grade = 'F';
+                    }
+                }
+            }
+        }
+    }
+
+    printf("Average: %.2f\n", average);
+    printf("Grade  : %c\n", grade);
+
+    return 0;
+}
+# Output:<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/ab6d1220-6de0-4567-8fa6-d38fbea2878e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -66,7 +114,7 @@ Thus, the program was implemented and executed successfully, and the required ou
   Develop a C program to display the multiplication table of a given number (15) up to 10.
 # Date : 
 # Aim:
- To develop a C program that prints the multiplication table of the number 15 up to 10 using a for loop.
+  Develop a C program to display the multiplication table of a given number (15) up to 10.
 # Algorithm:
 ### Step 1:
   Start
@@ -87,8 +135,19 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6: 
   Stop
 
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+int main(void) {
+    int number = 15;
+
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
+# Output:<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/d770f5c2-9d6e-4b4a-8b7d-5b0eacb48574" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -130,8 +189,43 @@ Thus, the program was implemented and executed successfully, and the required ou
   Else, print that the number is not prime.
 ### Step 7:   
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+int main(void) {
+    int n;
+
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (n <= 1) {
+        printf("%d is not a prime number.\n", n);
+        return 0;
+    }
+
+    int i = 2;
+    int is_prime = 1;
+
+    while ((long long)i * i <= n) {
+        if (n % i == 0) {
+            is_prime = 0;
+            break;
+        }
+        i++;
+    }
+
+    if (is_prime) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
+# Output:<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/03715683-3dc3-4826-a5f3-7adcfbd9da54" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -178,8 +272,32 @@ Thus, the program was implemented and executed successfully, and the required ou
   Increase i and repeat Step 6.
 ### Step 8:   
   Stop
-# Program:
-# Output:
+# Program:#include <stdio.h>
+
+int main(void) {
+    int n = 5;
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (i == 1) {
+                printf("%d", j);
+            } else if (i == n) {
+                printf("%d", n - j + 1);
+            } else if (j == 1) {
+                printf("%d", i);
+            } else if (j == n) {
+                printf("%d", n - i + 1);
+            } else {
+                printf(" ");
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+# Output:<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/470638e7-c3e3-4059-8b88-a6aaa48ee5ab" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -187,7 +305,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M2
 # IAPR-2- Module 2 - FoC
 # Ex.No:10
-  Generate the C code to display the pattern below.  
+  c
   
  0
  
@@ -234,4 +352,39 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
+# Program:
+#include <stdio.h>
+
+int main(void) {
+    int n = 7;
+    int rows = n + 1;
+
+    for (int i = 0; i < rows; i++) {
+        int start = rows - i;
+
+        /* Leading spaces to center each row */
+        for (int s = 0; s < n - i; s++) {
+            printf("  ");
+        }
+
+        /* Increasing sequence up to n */
+        for (int j = start; j <= n; j++) {
+            printf("%d ", j);
+        }
+
+        /* Center zero */
+        printf("0");
+
+        /* Decreasing sequence back to start */
+        for (int j = n; j >= start; j--) {
+            printf(" %d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+# Output
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/155e0631-ab37-495e-a750-17361842bbcb" />
 
